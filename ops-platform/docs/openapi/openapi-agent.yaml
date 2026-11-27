@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: ops-agent
+  version: 1.0.0
+  description: 运维智能体扩展服务：意图识别 → 工具调用（incident/observability）→ 结构化回答
+servers:
+  - url: http://ops-gateway:8080/api
+paths:
+  /agent/chat:
+    post:
+      summary: 与 Agent 对话；问答与工具结果落库
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: { type: string, example: 当前有哪些未恢复的严重告警？ }
+                conversationId: { type: string }
+                customerId: { type: string }
+      responses:
+        '200':
+          description: R<ChatResult>
+          content:
+            application/json:
+              example:
+                code: 0
+                msg: ok
+                data:
+                  conversationId: CONV-abc123
+                  intent: ALERT
+                  answer: 当前未恢复告警 15 条…
+                  actions: [{ label: 认领 ALM-c1-2, action: claim, alertId: ALM-c1-2 }]
+                  suggestions: [查看 P1 告警的处置建议]
+                traceId: 8f21c0
+  /agent/suggestions:
+    get:
+      summary: 推荐问题
+      responses:
+        '200': { description: R<string[]> }
+  /agent/conversations:
+    get:
+      summary: 当前用户会话列表
+      responses:
+        '200': { description: R<Conversation[]> }
+  /agent/conversations/{id}/messages:
+    get:
+      summary: 会话消息历史
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: R<ChatMessage[]> }
+  /agent/actions/execute:
+    post:
+      summary: 执行处置动作（认领/处理/恢复），写库并审计
+      responses:
+        '200': { description: R<{alert, message}> }

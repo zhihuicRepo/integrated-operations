@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: ops-incident
+  version: 1.0.0
+  description: 监控告警契约（对应 01 分册 3.8）
+servers:
+  - url: http://ops-gateway:8080/api
+paths:
+  /incident/alerts:
+    get:
+      summary: 告警列表（level/status/keyword/customerId 过滤）
+      parameters:
+        - { name: level, in: query, schema: { type: string, enum: [P1, P2, P3, P4] } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: keyword, in: query, schema: { type: string } }
+        - { name: customerId, in: query, schema: { type: string } }
+      responses:
+        '200': { description: R<Alert[]> }
+  /incident/alerts/stats:
+    get:
+      summary: 告警统计
+      responses:
+        '200': { description: R<AlertStats> }
+  /incident/alerts/{id}/claim:
+    post:
+      summary: 认领告警
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: R<Alert> }
+  /incident/alerts/{id}/recover:
+    post:
+      summary: 标记恢复
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: R<Alert> }
+  /incident/alerts/ingest:
+    post:
+      summary: 告警接入（adapter 调用，按 fingerprint 去重收敛）
+      responses:
+        '200': { description: R<Alert> }

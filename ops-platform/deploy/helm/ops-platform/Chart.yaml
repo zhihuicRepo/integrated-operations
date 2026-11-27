@@ -1,0 +1,4 @@
+apiVersion: v2
+name: ops-platform
+version: 1.0.0
+description: 运维一体化平台 Helm Chart（各服务按 design/05 分册 values 下发）

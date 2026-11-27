@@ -1,0 +1,45 @@
+openapi: 3.0.3
+info:
+  title: ops-auth
+  version: 1.0.0
+  description: 认证服务契约（对应 01 分册 3.1）
+servers:
+  - url: http://ops-gateway:8080/api
+paths:
+  /auth/login:
+    post:
+      summary: 账号密码登录
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, example: admin }
+                password: { type: string, example: admin }
+      responses:
+        '200':
+          description: R<{accessToken, refreshToken, user}>
+  /auth/register:
+    post:
+      summary: 注册账号（本地联调实现）
+      responses:
+        '200': { description: R<LoginPayload> }
+        '409': { description: 账号已存在 }
+  /auth/me:
+    get:
+      summary: 当前用户、角色、数据范围、可见客户
+      responses:
+        '200': { description: R<UserProfile> }
+  /auth/refresh:
+    post:
+      summary: 刷新令牌
+      responses:
+        '200': { description: R<{accessToken}> }
+  /auth/logout:
+    post:
+      summary: 登出
+      responses:
+        '200': { description: R<boolean> }

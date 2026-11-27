@@ -1,0 +1,78 @@
+{
+  "chat_id": "26caadbbd37f402facf76d3dba5de360",
+  "type": "project",
+  "assets": [
+    {
+      "type": "document",
+      "title": "00_文档索引与总览.md",
+      "file_path": "assets/documents/springcloud-design/00_文档索引与总览.md",
+      "export_path": "assets/documents/springcloud-design/00_文档索引与总览.md",
+      "source": "workspace",
+      "updated_at": "2026-11-27T00:20:31Z",
+      "size": 7534
+    },
+    {
+      "type": "document",
+      "title": "01_服务划分与接口清单.md",
+      "file_path": "assets/documents/springcloud-design/01_服务划分与接口清单.md",
+      "export_path": "assets/documents/springcloud-design/01_服务划分与接口清单.md",
+      "source": "workspace",
+      "updated_at": "2026-11-27T00:20:31Z",
+      "size": 12950
+    },
+    {
+      "type": "document",
+      "title": "02_数据库设计与建表SQL.md",
+      "file_path": "assets/documents/springcloud-design/02_数据库设计与建表SQL.md",
+      "export_path": "assets/documents/springcloud-design/02_数据库设计与建表SQL.md",
+      "source": "workspace",
+      "updated_at": "2026-11-27T00:27:38Z",
+      "size": 27121
+    },
+    {
+      "type": "document",
+      "title": "03_初始化数据SQL.md",
+      "file_path": "assets/documents/springcloud-design/03_初始化数据SQL.md",
+      "export_path": "assets/documents/springcloud-design/03_初始化数据SQL.md",
+      "source": "workspace",
+      "updated_at": "2026-11-27T00:29:02Z",
+      "size": 16873
+    },
+    {
+      "type": "document",
+      "title": "04_Nacos_Redis_RocketMQ设计.md",
+      "file_path": "assets/documents/springcloud-design/04_Nacos_Redis_RocketMQ设计.md",
+      "export_path": "assets/documents/springcloud-design/04_Nacos_Redis_RocketMQ设计.md",
+      "source": "workspace",
+      "updated_at": "2026-11-27T00:30:10Z",
+      "size": 14921
+    },
+    {
+      "type": "document",
+      "title": "05_部署拓扑_docker-compose与Helm.md",
+      "file_path": "assets/documents/springcloud-design/05_部署拓扑_docker-compose与Helm.md",
+      "export_path": "assets/documents/springcloud-design/05_部署拓扑_docker-compose与Helm.md",
+      "source": "workspace",
+      "updated_at": "2026-11-27T00:32:14Z",
+      "size": 18822
+    },
+    {
+      "type": "document",
+      "title": "06_后端团队选型与AI工具实现路径.md",
+      "file_path": "assets/documents/springcloud-design/06_后端团队选型与AI工具实现路径.md",
+      "export_path": "assets/documents/springcloud-design/06_后端团队选型与AI工具实现路径.md",
+      "source": "workspace",
+      "updated_at": "2026-11-27T00:32:14Z",
+      "size": 10362
+    },
+    {
+      "type": "document",
+      "title": "运维一体化平台_SpringCloud开发框架设计.md",
+      "file_path": "assets/documents/运维一体化平台_SpringCloud开发框架设计.md",
+      "export_path": "assets/documents/运维一体化平台_SpringCloud开发框架设计.md",
+      "source": "workspace",
+      "updated_at": "2026-11-26T15:52:30Z",
+      "size": 9340
+    }
+  ]
+}

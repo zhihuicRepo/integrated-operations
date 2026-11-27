@@ -1,0 +1,14 @@
+global:
+  namespace: ops
+  imageRegistry: harbor.example.com/ops
+  imageTag: 1.0.0
+  nacosAddr: nacos:8848
+gateway:
+  replicas: 2
+  port: 8080
+services:
+  ops-auth: { port: 9000, replicas: 2 }
+  ops-system: { port: 9001, replicas: 2 }
+  ops-incident: { port: 9040, replicas: 2 }
+  ops-observability: { port: 9091, replicas: 2 }
+  ops-agent: { port: 9092, replicas: 2 }

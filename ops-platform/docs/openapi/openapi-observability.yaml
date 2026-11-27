@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: ops-observability
+  version: 1.0.0
+  description: Metric/Trace/Log/Event 聚合查询（对应 01 分册 3.13）
+servers:
+  - url: http://ops-gateway:8080/api
+paths:
+  /obs/targets:
+    get:
+      summary: 观测对象列表
+      parameters:
+        - { name: type, in: query, schema: { type: string, enum: [METRIC, TRACE, LOG, EVENT] } }
+      responses:
+        '200': { description: R<ObsTarget[]> }
+  /obs/metrics:
+    get:
+      summary: 代理 VictoriaMetrics PromQL
+      parameters:
+        - { name: targetId, in: query, schema: { type: string } }
+        - { name: range, in: query, schema: { type: string, enum: [1h, 6h, 24h] } }
+      responses:
+        '200': { description: R<{targetId, range, points}> }
+  /obs/logs:
+    get:
+      summary: 代理 ES 日志检索，支持 traceId 关联
+      parameters:
+        - { name: level, in: query, schema: { type: string } }
+        - { name: keyword, in: query, schema: { type: string } }
+        - { name: traceId, in: query, schema: { type: string } }
+      responses:
+        '200': { description: R<ObsLog[]> }
+  /obs/events:
+    get:
+      summary: 聚合告警、发布、配置变更、K8s 事件
+      responses:
+        '200': { description: R<ObsEvent[]> }
+  /obs/traces:
+    get:
+      summary: 代理 SkyWalking 链路查询
+      responses:
+        '200': { description: R<Trace[]> }
