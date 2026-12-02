@@ -4,6 +4,8 @@
 
 本文件按「**怎么跑 → 怎么实现 → 做到哪一步 → 下一步优先做什么**」组织：先看当前可运行 Demo，再交代实现取舍与完成度，最后给出按优先级排序的演进计划。
 
+<img width="1906" height="967" alt="image" src="https://github.com/user-attachments/assets/3d900aa1-50ad-4bd1-9ed9-680b9e7a276f" />
+
 ---
 
 ## 一、当前 Demo：启动方式与开发进展
